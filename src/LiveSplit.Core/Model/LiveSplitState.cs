@@ -88,7 +88,7 @@ public class LiveSplitState : ICloneable
             {
                 RealTime = CurrentPhase switch
                 {
-                    TimerPhase.NotRunning => TimeSpan.Zero,
+                    TimerPhase.NotRunning => Run.Offset,
                     TimerPhase.Running => TimeStamp.Now - AdjustedStartTime,
                     TimerPhase.Paused => TimePausedAt,
                     _ => Run[^1].SplitTime.RealTime,
